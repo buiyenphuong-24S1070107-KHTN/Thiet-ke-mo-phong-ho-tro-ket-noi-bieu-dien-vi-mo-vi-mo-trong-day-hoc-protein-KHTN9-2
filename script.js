@@ -3332,7 +3332,7 @@ function updateObservation() {
         }
         // Chặng 3: Sau khi bấm dấu X tắt bảng trắng -> Đun tiếp đến khi cháy đen, bốc khói
         else if (macroPhase === 3) {
-            observationTime += 0.016;
+            observationTime += 0.010;
             heatingProgress = Math.min(1, 0.45 + observationTime / 30);
 
             const remainingWater = Math.max(0, 1 - evaporationAmount);
