@@ -3569,7 +3569,7 @@ const lessonContent = {
             <p>Thực hiện lần lượt theo 5 bước sau:</p>
             <ol>
                 <li>Lấy lòng trắng trứng: Kéo ống nhỏ giọt vào cốc <em>Lòng trắng trứng</em> để hút dung dịch, sau đó kéo lên miệng ống nghiệm để nhỏ vào.</li>
-                <li>Châm lửa đèn cồn: Nhấp chuột vào hộp diêm để đánh lửa, sau đó kéo que diêm đang cháy chạm vào bấc đèn cồn.</li>
+                <li>Châm lửa đèn cồn: Kéo que diêm vào hộp diêm rồi nhấp chuột vào hộp diêm để đánh lửa, sau đó kéo que diêm đang cháy chạm vào bấc đèn cồn.</li>
                 <li>Quan sát vi mô giai đoạn 1: Nhấn nút <strong>QUAN SÁT VĨ MÔ</strong> để xem lòng trắng trứng đông tụ, sau đó nhấn <strong>QUAN SÁT VI MÔ</strong> để xem mô hình phân tử trên bảng.</li>
                 <li>Chuyển sang giai đoạn 2: Nhấn nút <strong>✕ màu đỏ</strong> ở góc trên bảng trắng để tắt mô hình vi mô và tiếp tục đun nóng mạnh ống nghiệm đến khi cháy đen.</li>
                 <li>Quan sát vi mô giai đoạn 2: Nhấn lại nút <strong>QUAN SÁT VI MÔ</strong> để xem quá trình phân hủy nhiệt của protein thành cặn than đen.</li>
