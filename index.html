@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thí nghiệm về tính chất của protein</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="lab-scene">
+        
+<div class="lab-title">
+    Thí nghiệm về tính chất của protein (2)
+</div>
+        <!-- Dãy 4 nút tiến trình dạy học ở góc trên bên phải -->
+        <div class="lesson-nav">
+            <button type="button" class="nav-btn" data-step="predict">1. Dự đoán</button>
+            <button type="button" class="nav-btn" data-step="guide">2. Tiến hành</button>
+            <button type="button" class="nav-btn" data-step="conclude">3. Kết luận</button>
+            <button type="button" class="nav-btn" data-step="apply">4. Vận dụng</button>
+        </div>
+
+        <!-- Khung hiển thị nội dung bài học (Popup) -->
+        <div class="lesson-modal" id="lessonModal" hidden>
+            <div class="lesson-card">
+                <div class="lesson-header">
+                    <h3 id="lessonTitle">Tiêu đề</h3>
+                    <button type="button" class="lesson-close" id="lessonClose">✕</button>
+                </div>
+                <div class="lesson-body" id="lessonBody"></div>
+            </div>
+        </div>
+
+
+        <!-- Ảnh nền phòng thí nghiệm -->
+        <img
+            class="lab-background"
+            src="assets/lab-background.png"
+            alt="Phòng thí nghiệm"
+        >
+
+        <!-- Khung trắng chứa mô hình protein trên bảng (ẩn mặc định) -->
+        <div class="protein-board" id="proteinBoard" hidden>
+            <canvas id="microCanvas"></canvas>
+        </div>
+        <button type="button" class="close-micro-btn" id="closeMicroBtn" title="Đóng quan sát vi mô" hidden>✕</button>
+
+         <!-- Bảng chú thích cấp độ vi mô (ẩn mặc định) -->
+        <div class="micro-legend" id="microLegend" hidden>
+            <div class="legend-item">
+                <svg class="legend-svg" viewBox="0 0 20 16" width="18" height="15">
+                    <circle cx="10" cy="9.5" r="5" fill="#eb505f"/>
+                    <circle cx="5.5" cy="4.5" r="2.7" fill="#f0faff" stroke="#9ec5e5" stroke-width="0.8"/>
+                    <circle cx="14.5" cy="4.5" r="2.7" fill="#f0faff" stroke="#9ec5e5" stroke-width="0.8"/>
+                </svg>
+                <span>Phân tử nước (H<sub>2</sub>O)</span>
+            </div>
+            <div class="legend-item">
+                <svg class="legend-svg" viewBox="0 0 24 14" width="20" height="13">
+                    <path d="M 3 9 L 8 4 L 14 10 L 20 5" fill="none" stroke="#8a70df" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="3" cy="9" r="2.4" fill="#e95772"/>
+                    <circle cx="8" cy="4" r="2.4" fill="#e95772"/>
+                    <circle cx="14" cy="10" r="2.3" fill="#54a4ee"/>
+                    <circle cx="20" cy="5" r="2.4" fill="#e95772"/>
+                </svg>
+                <span>Phân tử protein</span>
+            </div>
+            <div class="legend-item">
+                <span class="icon-char"></span>
+                <span>Cặn than (protein phân hủy)</span>
+            </div>
+        </div>
+
+        <!-- Khung giải thích chỉ từ bảng trắng ra theo từng giai đoạn vi mô -->
+        <div class="micro-callout" id="microCallout" hidden></div>
+
+
+
+        <!-- Lớp vẽ dụng cụ thí nghiệm -->
+        <canvas id="macroCanvas"></canvas>
+
+        <!-- Lời thoại -->
+        <div class="speech-bubble" id="speechBubble" hidden>
+            Một thời gian sau...
+        </div>
+
+                <!-- Điều khiển ở bên phải -->
+        <div class="controls">
+            <button id="observe" type="button">
+                QUAN SÁT<br>
+                VI MÔ
+            </button>
+            <button id="reset" type="button">
+                LÀM LẠI
+            </button>
+        </div>
+
+        <!-- Điều khiển ở bên trái -->
+        <div class="controls-left">
+            <button id="observeMacro" type="button">
+                QUAN SÁT<br>
+                VĨ MÔ
+            </button>
+        </div>
+                <!-- Nút Lưu ý chỉnh thu phóng 150% ở góc dưới bên trái -->
+        <button type="button" class="zoom-tip-btn" id="zoomTipBtn">
+            * Lưu ý trước khi sử dụng mô phỏng
+        </button>
+
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

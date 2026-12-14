@@ -1,0 +1,533 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: #dce8f5;
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow: auto;
+}
+
+
+.lab-scene {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    background: #eaf1f8;
+}
+
+/* Ảnh nền phòng thí nghiệm */
+.lab-background {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    z-index: 0;
+}
+
+
+/* Khung trắng có sẵn trên bảng */
+.protein-board {
+    position: absolute;
+    left: 61.8%;
+    top: 18.5%;
+    width: 38%;
+    height: 40%;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    z-index: 1;
+}
+.protein-board[hidden] {
+    display: none;
+}
+#microCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Lớp vẽ dụng cụ */
+#macroCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    z-index: 2;
+}
+
+/* =========================================
+   HAI NÚT QUAN SÁT ĐỐI XỨNG HAI BÊN
+========================================= */
+
+/* Điều khiển bên phải */
+.controls {
+    position: absolute;
+    right: 0;
+    top: 63.5%;
+    width: 13.8%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    z-index: 5;
+}
+
+/* Điều khiển bên trái */
+.controls-left {
+    position: absolute;
+    left: 0;
+    top: 63.5%;
+    width: 13.8%;
+    z-index: 5;
+}
+
+/* Kiểu dáng chung của tất cả các nút hai bên */
+.controls button,
+.controls-left button {
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 10px;
+    border: none;
+    color: #ffffff;
+    font-size: clamp(13px, 1.55vw, 24px);
+    font-weight: 800;
+    cursor: pointer;
+    font-family: "Segoe UI", Arial, sans-serif;
+    text-align: center;
+    line-height: 1.25;
+    white-space: normal;
+}
+
+/* Nút QUAN SÁT VI MÔ (bên phải) */
+#observe {
+    background: #12bdd5;
+    border-radius: 18px 0 0 18px;
+}
+
+#observe:hover {
+    background: #08abc4;
+}
+
+/* Nút LÀM LẠI (bên phải) */
+#reset {
+    background: #80db4d;
+    border-radius: 18px 0 0 18px;
+}
+
+#reset:hover {
+    background: #6dc93a;
+}
+
+/* Nút QUAN SÁT VĨ MÔ (bên trái) */
+#observeMacro {
+    background: #f59e0b;
+    border-radius: 0 18px 18px 0;
+}
+
+#observeMacro:hover {
+    background: #d97706;
+}
+
+
+/* Lời thoại phía trên đầu cậu bé */
+.speech-bubble {
+    position: absolute;
+    left: 25%;
+    top: 16%;
+    transform: translateX(-50%);
+    width: 28%;
+    padding: 14px 16px;
+    background: #169ff0;
+    border-radius: 26px;
+    color: white;
+    font-size: clamp(13px, 1.45vw, 22px);
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.35;
+    z-index: 7;
+}
+
+
+/* Đuôi nhọn của bong bóng thoại */
+.speech-bubble::after {
+    content: "";
+    position: absolute;
+    left: 30%;
+    bottom: -27px;
+
+    width: 0;
+    height: 0;
+
+    border-top: 33px solid #169ff0;
+    border-right: 12px solid transparent;
+    border-left: 10px solid transparent;
+
+    transform: rotate(18deg);
+}
+
+.speech-bubble[hidden] {
+    display: none;
+}
+
+/* Thanh tiêu đề thí nghiệm */
+.lab-title {
+    position: absolute;
+    top: 4.2%;
+    left: 0;
+    width: 44.5%;
+    min-height: 7.5%;
+    padding: 8px 2%;
+    display: flex;
+    align-items: center;
+    background: #209ff0;
+    color: #ffffff;
+    border-radius: 0 20px 20px 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: clamp(16px, 2.05vw, 32px);
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    z-index: 6;
+}
+
+/* =========================================
+   BẢNG CHÚ THÍCH VI MÔ (GÓC TRÊN BẢNG)
+========================================= */
+.micro-legend {
+    position: absolute;
+    left: 62.5%;
+    top: 10.5%;
+    background: rgba(255, 255, 255, 0.96);
+    border: 2px solid #209ff0;
+    border-radius: 12px;
+    padding: 5px 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+    z-index: 8;
+    font-family: "Segoe UI", Arial, sans-serif;
+    pointer-events: none;
+}
+
+.micro-legend[hidden] {
+    display: none;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: clamp(10px, 0.9vw, 13px);
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 3px 0;
+    white-space: nowrap;
+}
+
+.legend-svg {
+    flex-shrink: 0;
+    display: block;
+}
+
+.icon-char {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin: 0 3px;
+    border-radius: 50%;
+    background: #292724;
+    border: 1.5px solid #625d57;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   THẺ GIẢI THÍCH CHỈ TỪ BẢNG TRẮNG RA (VI MÔ)
+========================================= */
+.micro-callout {
+    position: absolute;
+    left: 33.5%;
+    top: 23%;
+    width: 26.5%;
+    background: #ffffff;
+    border: 2.5px solid #f59e0b;
+    border-radius: 16px;
+    padding: 10px 14px;
+    color: #1e293b;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: clamp(12px, 1.05vw, 16px);
+    font-weight: 600;
+    line-height: 1.4;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    z-index: 9;
+    pointer-events: none;
+}
+
+.micro-callout::after {
+    content: "";
+    position: absolute;
+    right: -14px;
+    top: 28%;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 14px solid #f59e0b;
+}
+
+.micro-callout[hidden] {
+    display: none;
+}
+/* =========================================
+   NÚT X MÀU ĐỎ ĐÓNG KHUNG TRẮNG VI MÔ
+========================================= */
+.close-micro-btn {
+    position: absolute;
+    top: 17.2%;
+    right: 0.3%;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: #ef4444;
+    color: #ffffff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+    z-index: 10;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.close-micro-btn:hover {
+    background: #dc2626;
+    transform: scale(1.1);
+}
+
+.close-micro-btn[hidden] {
+    display: none;
+}
+/* =========================================
+   DÃY NÚT TIẾN TRÌNH DẠY HỌC (GÓC TRÊN PHẢI)
+========================================= */
+.lesson-nav {
+    position: absolute;
+    top: 4.5%;
+    right: 1.5%;
+    display: flex;
+    gap: 8px;
+    z-index: 9;
+}
+
+.nav-btn {
+    background: #ffffff;
+    color: #1677b8;
+    border: 2.5px solid #209ff0;
+    border-radius: 18px;
+    padding: 8px 13px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: clamp(12px, 1.15vw, 18px);
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    transition: all 0.18s ease;
+    white-space: nowrap;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #209ff0;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   KHUNG POPUP NỘI DUNG BÀI HỌC
+========================================= */
+.lesson-modal {
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 38, 58, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    padding: 20px;
+}
+
+.lesson-modal[hidden] {
+    display: none;
+}
+
+.lesson-card {
+    background: #ffffff;
+    width: min(580px, 92%);
+    max-height: 82%;
+    border-radius: 20px;
+    border: 3px solid #209ff0;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.lesson-header {
+    background: #209ff0;
+    color: #ffffff;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lesson-header h3 {
+    margin: 0;
+    font-size: clamp(16px, 1.5vw, 22px);
+    font-weight: 800;
+}
+
+.lesson-close {
+    background: rgba(255, 255, 255, 0.25);
+    border: none;
+    color: #ffffff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.lesson-close:hover {
+    background: #eb505f;
+}
+
+.lesson-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+    color: #2c3e50;
+    font-size: clamp(14px, 1.2vw, 17px);
+    line-height: 1.55;
+}
+
+.lesson-body ol {
+    margin: 8px 0 0 18px;
+    padding: 0;
+}
+
+.lesson-body li {
+    margin-bottom: 8px;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #f1f7fd;
+    border: 2px solid #cbe3fa;
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: clamp(13px, 1.15vw, 16px);
+    font-weight: 600;
+    color: #1e3a5f;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.quiz-option:hover {
+    background: #e1effc;
+    border-color: #209ff0;
+}
+
+.quiz-option.correct {
+    background: #d3f9d8;
+    border-color: #40c057;
+    color: #1b5e20;
+}
+
+.quiz-option.wrong {
+    background: #ffe3e3;
+    border-color: #fa5252;
+    color: #a61e1e;
+}
+
+.quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #fff9db;
+    border-left: 4px solid #f59f00;
+    font-size: clamp(13px, 1.1vw, 15px);
+}
+
+.key-box {
+    background: #e7f5ff;
+    border-left: 4px solid #209ff0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+/* =========================================
+   NÚT LƯU Ý HIỂN THỊ (GÓC DƯỚI BÊN TRÁI)
+========================================= */
+.zoom-tip-btn {
+    position: absolute;
+    left: 1.5%;
+    bottom: 2.2%;
+    background: #fff9db;
+    color: #b45309;
+    border: 2px solid #f59e0b;
+    border-radius: 16px;
+    padding: 6px 12px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: clamp(11px, 1vw, 15px);
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+    z-index: 9;
+    transition: all 0.18s ease;
+}
+
+.zoom-tip-btn:hover {
+    background: #fef08a;
+    transform: translateY(-2px);
+}
+
+.zoom-step-box {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin: 10px 0;
+}
+
+.kbd-badge {
+    display: inline-block;
+    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
+    border-bottom-width: 3px;
+    border-radius: 6px;
+    padding: 1px 7px;
+    font-weight: 800;
+    color: #1e293b;
+    font-size: 0.92em;
+}
+
