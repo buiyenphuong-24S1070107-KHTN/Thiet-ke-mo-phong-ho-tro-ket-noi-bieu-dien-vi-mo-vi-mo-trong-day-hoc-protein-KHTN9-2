@@ -3665,12 +3665,12 @@ if (zoomTipBtn && lessonModal) {
             <div class="zoom-step-box">
                 <strong>Cách 1 – Dùng chuột:</strong><br>
                 1. Nhìn lên góc trên bên phải trình duyệt, bấm vào biểu tượng dấu ba chấm (⋮).<br>
-                2. Tìm dòng "Thu phóng", bấm dấu cộng (+) cho đến khi hiện đúng số 150%.
+                2. Tìm dòng "Thu phóng", bấm dấu cộng (+) cho đến khi hiện đúng số 150% và bấm nút tải lại trang.
             </div>
 
             <div class="zoom-step-box">
                 <strong>Cách 2 – Dùng phím tắt nhanh:</strong><br>
-                Giữ phím <span class="kbd-badge">Ctrl</span> và bấm phím <span class="kbd-badge">+</span> vài lần cho tới khi góc thanh địa chỉ hiện 150% <em>(trên máy Mac dùng <span class="kbd-badge">Cmd</span> + <span class="kbd-badge">+</span>)</em>.
+                Giữ phím <span class="kbd-badge">Ctrl</span> và bấm phím <span class="kbd-badge">+</span> vài lần cho tới khi góc thanh địa chỉ hiện 150% và bấm nút tải lại trang <em>(trên máy Mac dùng <span class="kbd-badge">Cmd</span> + <span class="kbd-badge">+</span>)</em>.
             </div>
         `;
         lessonModal.hidden = false;
