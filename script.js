@@ -3574,6 +3574,12 @@ const lessonContent = {
                 <li>Chuyển sang giai đoạn 2: Nhấn nút <strong>✕ màu đỏ</strong> ở góc trên bảng trắng để tắt mô hình vi mô và tiếp tục đun nóng mạnh ống nghiệm đến khi cháy đen.</li>
                 <li>Quan sát vi mô giai đoạn 2: Nhấn lại nút <strong>QUAN SÁT VI MÔ</strong> để xem quá trình phân hủy nhiệt của protein thành cặn than đen.</li>
             </ol>
+                <div class="quiz-feedback" style="display: block; margin-top: 12px;">
+                <strong>⚠️ Nguyên tắc an toàn khi làm thí nghiệm thật:</strong><br>
+                - Đeo kính bảo hộ, kiểm tra lượng cồn trong đèn trước khi đốt và không dùng đèn cồn đang cháy để châm lửa cho đèn khác.<br>
+                - Hơ nóng đều dọc thân ống nghiệm trước khi tập trung đun ở đáy ống; khi tắt đèn phải dùng nắp chụp, tuyệt đối không dùng miệng thổi.
+            </div>
+
         `
     },
     conclude: {
@@ -3586,6 +3592,10 @@ const lessonContent = {
                 1. Protein bị đông tụ khi đun nóng (hoặc khi gặp acid, base, muối kim loại nặng).<br>
                 2. Khi đốt cháy (đun nóng mạnh), protein bị phân hủy tạo ra chất khí và có mùi khét đặc trưng.
             </div>
+                  <p style="font-size: 0.9em; color: #546e7a; margin-top: 10px;">
+                <em>* Giả định mô hình hóa: Kích thước phân tử nước, chuỗi protein và các hạt cặn than được phóng đại nhằm mô phỏng trực quan sự phá vỡ cấu trúc không gian và đứt gãy liên kết peptide.</em>
+            </p>
+
         `
     },
     apply: {
