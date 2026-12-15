@@ -3575,7 +3575,6 @@ const lessonContent = {
                 <li>Quan sát vi mô giai đoạn 2: Nhấn lại nút <strong>QUAN SÁT VI MÔ</strong> để xem quá trình phân hủy nhiệt của protein thành cặn than đen.</li>
             </ol>
                 <div class="quiz-feedback" style="display: block; margin-top: 12px;">
-                            <div class="quiz-feedback" style="display: block; margin-top: 12px;">
                 <strong>⚠️ Nguyên tắc an toàn và hóa học xanh:</strong><br>
                 - Khi làm thí nghiệm thực tế cần đeo kính bảo hộ, kiểm tra lượng cồn trong đèn trước khi đốt và không dùng đèn cồn đang cháy để châm lửa cho đèn khác.<br>
                 - Hơ nóng đều dọc thân ống nghiệm trước khi tập trung đun ở đáy ống; khi tắt đèn phải dùng nắp chụp, tuyệt đối không dùng miệng thổi.<br>
