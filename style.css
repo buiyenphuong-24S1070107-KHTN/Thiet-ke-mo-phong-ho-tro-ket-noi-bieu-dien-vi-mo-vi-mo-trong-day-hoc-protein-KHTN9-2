@@ -190,14 +190,15 @@ body {
     position: absolute;
     top: 4.2%;
     left: 0;
-    width: 45.5%;
+    width: fit-content;
+    max-width: 48%;
     min-height: 7.5%;
-    padding: 8px 1.8%;
+    padding: 8px 26px 8px 24px;
     display: flex;
     align-items: center;
     background: #209ff0;
     color: #ffffff;
-    border-radius: 0 20px 20px 0;
+    border-radius: 0 22px 22px 0;
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: clamp(13px, 1.78vw, 27px);
     font-weight: 800;
@@ -205,6 +206,7 @@ body {
     white-space: nowrap;
     z-index: 6;
 }
+
 
 
 /* =========================================
