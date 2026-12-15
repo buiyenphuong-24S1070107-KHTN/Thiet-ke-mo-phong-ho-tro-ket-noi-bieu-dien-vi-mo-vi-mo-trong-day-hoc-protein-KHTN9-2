@@ -190,21 +190,22 @@ body {
     position: absolute;
     top: 4.2%;
     left: 0;
-    width: 44.5%;
+    width: 45.5%;
     min-height: 7.5%;
-    padding: 8px 2%;
+    padding: 8px 1.8%;
     display: flex;
     align-items: center;
     background: #209ff0;
     color: #ffffff;
     border-radius: 0 20px 20px 0;
     font-family: "Segoe UI", Arial, sans-serif;
-    font-size: clamp(16px, 2.05vw, 32px);
+    font-size: clamp(13px, 1.78vw, 27px);
     font-weight: 800;
     line-height: 1.2;
     white-space: nowrap;
     z-index: 6;
 }
+
 
 /* =========================================
    BẢNG CHÚ THÍCH VI MÔ (GÓC TRÊN BẢNG)
